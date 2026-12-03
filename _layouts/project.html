@@ -1,0 +1,13 @@
+---
+layout: default
+---
+{% include masthead.html %}
+<article>
+  <header class="article-head">
+    {% if page.thumbnail %}<img class="thumb thumb-lg" src="{{ page.thumbnail | relative_url }}" alt="" width="176" height="128">{% endif %}
+    <h1 class="article-title">{{ page.title }}</h1>
+    <span class="meta">{{ page.year }}</span>
+    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

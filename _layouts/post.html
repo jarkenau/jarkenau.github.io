@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% include masthead.html %}
+<article>
+  <header class="article-head">
+    <h1 class="article-title">{{ page.title }}</h1>
+    <span class="meta">{{ page.date | date: '%d %b %Y' }}</span>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description | strip_html | escape }}">
+<link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body>
+<main class="col">
+{{ content }}
+<footer class="foot">
+  <nav class="foot-links">
+    {%- for l in site.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
+  </nav>
+  <span class="muted">© {{ site.time | date: '%Y' }} · {{ site.author.location }}</span>
+</footer>
+</main>
+</body>
+</html>

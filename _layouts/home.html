@@ -1,0 +1,64 @@
+---
+layout: default
+---
+<header class="intro">
+  <div class="name-row">
+    <h1 class="name">{{ site.author.name }}</h1>
+    {% if site.author.clock %}<span class="clock" data-tz="{{ site.author.clock.tz }}">{{ site.author.clock.label }} <time>--:--</time></span>{% endif %}
+  </div>
+  <p class="highlights">{{ site.author.highlights | join: '<br>' }}</p>
+  <div class="bio">{{ content }}</div>
+</header>
+
+{% assign projects = site.projects | sort: 'order', 'last' %}
+{% if projects.size > 0 %}
+<section>
+  {% include label.html text="Projects" %}
+  {% for p in projects %}
+  <a class="project" href="{{ p.url | relative_url }}">
+    {% if p.thumbnail %}<img class="thumb" src="{{ p.thumbnail | relative_url }}" alt="" width="88" height="64">{% endif %}
+    <span class="project-text">
+      <span class="project-title">{{ p.title }}</span>
+      <span class="project-summary">{{ p.summary }}</span>
+    </span>
+    <span class="meta">{{ p.year }}</span>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if site.posts.size > 0 %}
+<section>
+  {% include label.html text="Writing" %}
+  {% for post in site.posts %}
+  <a class="post-row" href="{{ post.url | relative_url }}">
+    <span>{{ post.title }}</span><span class="leader"></span><span class="meta">{{ post.date | date: '%b %Y' }}</span>
+  </a>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if site.data.publications.size > 0 %}
+<section>
+  {% include label.html text="Publications" %}
+  {% for pub in site.data.publications %}
+  <div class="pub">
+    <span class="pub-title">{{ pub.title }}</span>
+    <span class="meta">{{ pub.venue }} · {{ pub.authors }}{% for l in pub.links %} · <a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</span>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<script>
+(function () {
+  var clock = document.querySelector('.clock');
+  if (!clock) return;
+  var out = clock.querySelector('time');
+  function tick() {
+    out.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: clock.dataset.tz, hour: '2-digit', minute: '2-digit' });
+  }
+  tick();
+  setInterval(tick, 10000);
+})();
+</script>

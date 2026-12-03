@@ -1,0 +1,40 @@
+title: Jo Halden
+description: Embedded engineer in Oslo. Low-power sensors and the firmware that runs them.
+url: "" # e.g. https://username.github.io
+baseurl: ""
+timezone: Europe/Oslo
+
+author:
+  name: Jo Halden
+  location: Oslo
+  # Short lines under your name on the home page (shown in capitals).
+  highlights:
+    - Embedded engineer
+    - Sensors / Firmware @ Example Labs
+  # Live clock next to your name.
+  clock:
+    label: OSL
+    tz: Europe/Oslo
+
+# Footer links, in order.
+links:
+  - label: GitHub
+    url: https://github.com/
+  - label: LinkedIn
+    url: https://www.linkedin.com/
+  - label: Email
+    url: mailto:hello@example.com
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, permalink: "/writing/:year/:title/" }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+markdown: kramdown
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .github]
