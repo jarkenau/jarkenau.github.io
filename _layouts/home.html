@@ -4,7 +4,10 @@ layout: default
 <header class="intro">
   <div class="name-row">
     <h1 class="name">{{ site.author.name }}</h1>
-    {% if site.author.clock %}<span class="clock" data-tz="{{ site.author.clock.tz }}">{{ site.author.clock.label }} <time>--:--</time></span>{% endif %}
+    <span class="top-meta">
+      {% if site.author.clock %}<span class="clock" data-tz="{{ site.author.clock.tz }}">{{ site.author.clock.label }} <time>--:--</time></span>{% endif %}
+      {% include theme-toggle.html %}
+    </span>
   </div>
   <p class="highlights">{{ site.author.highlights | join: '<br>' }}</p>
   <div class="bio">{{ content }}</div>

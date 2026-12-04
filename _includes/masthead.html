@@ -1,4 +1,7 @@
 <header class="masthead">
   <a class="name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
-  <a class="back" href="{{ '/' | relative_url }}">← Index</a>
+  <span class="top-meta">
+    {% include theme-toggle.html %}
+    <a class="back" href="{{ '/' | relative_url }}">← Index</a>
+  </span>
 </header>

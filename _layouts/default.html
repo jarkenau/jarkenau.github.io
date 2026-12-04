@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
 <meta name="description" content="{{ page.summary | default: site.description | strip_html | escape }}">
+<script>
+// Theme: follow the system setting. A click overrides it until the system setting changes.
+// Runs before the page draws, so there is no flash of the wrong theme.
+(function () {
+  var html = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)');
+  function system() { return dark.matches ? 'dark' : 'light'; }
+  function apply(t) {  // store an override only while it differs from the system
+    html.dataset.theme = t;
+    try { t === system() ? localStorage.removeItem('theme-override') : localStorage.setItem('theme-override', t); } catch (e) {}
+  }
+  var saved; try { saved = localStorage.getItem('theme-override'); } catch (e) {}
+  apply(saved || system());  // an override that now matches the system has expired
+  dark.addEventListener('change', function () { apply(system()); });
+  window.toggleTheme = function () { apply(html.dataset.theme === 'dark' ? 'light' : 'dark'); };
+})();
+</script>
 <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" sizes="32x32">
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

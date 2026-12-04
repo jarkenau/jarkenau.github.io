@@ -10,6 +10,7 @@
   --paper: #F3F1EC;
   --paper-100: #EDEBE6;
   --ink: #252420;
+  --ink-strong: #000;
   --ink-soft: #54524E;
   --muted: #6D6C67;
   --dot: #A3A19D;
@@ -20,11 +21,25 @@
   --pixel: 'Silkscreen', var(--mono);
 }
 
+/* Ink paper: the same roles, warm and dark. The script in default.html sets data-theme. */
+[data-theme="dark"] {
+  --paper: #1B1A17;
+  --paper-100: #26251F;
+  --ink: #E9E6DF;
+  --ink-strong: #FFF;
+  --ink-soft: #A8A49C;
+  --muted: #8C8881;
+  --dot: #5F5D58;
+  --line: #3A3934;
+  --line-soft: #2B2A26;
+  color-scheme: dark;
+}
+
 * { box-sizing: border-box; }
 html { background: var(--paper); }
 body { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 19px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 a { color: var(--ink); text-decoration-color: var(--dot); text-underline-offset: 3px; }
-a:hover { color: #000; text-decoration-color: var(--ink); }
+a:hover { color: var(--ink-strong); text-decoration-color: var(--ink); }
 .muted { color: var(--muted); }
 
 .col { max-width: 740px; margin: 0 auto; padding: 112px 24px 64px; display: flex; flex-direction: column; gap: 72px; }
@@ -34,6 +49,14 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
 .name-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .name { margin: 0; font: 700 30px/1 var(--pixel); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; }
 .clock { font: 12px var(--mono); letter-spacing: 0.1em; color: var(--muted); }
+
+/* Top-right meta: clock or "← Index", plus the theme toggle */
+.top-meta { display: flex; align-items: baseline; gap: 16px; }
+/* A small hairline key; padding is 2px lighter on the right to balance the letter-spacing. */
+.theme-toggle { font: 12px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); background: none; border: 1px solid var(--line); padding: 3px 6px 3px 8px; cursor: pointer; }
+.theme-toggle:hover { color: var(--ink-strong); border-color: var(--muted); }
+html:not([data-theme]) .theme-toggle { display: none; } /* no JS, no toggle */
+[data-theme="dark"] .to-dark, [data-theme="light"] .to-light { display: none; }
 .highlights { margin: -12px 0 0; font: 12px/2 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
 .bio p { margin: 0; }
 .bio p + p { margin-top: 1em; }
@@ -50,6 +73,9 @@ a:hover { color: #000; text-decoration-color: var(--ink); }
 .project:last-child { border-bottom: 0; }
 .thumb { flex: none; display: block; width: 88px; height: 64px; border: 1px solid var(--line); }
 .thumb-lg { width: 176px; height: 128px; }
+/* SVG thumbnails are drawn in ink, so flip them in dark mode (photos stay as they are).
+   The filter flips the border too, so it keeps the light hairline colour, which comes out dark. */
+[data-theme="dark"] .thumb[src$=".svg"] { filter: invert(1) hue-rotate(180deg); border-color: #D9D7D2; }
 .project-text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .project-title { font-size: 17px; font-weight: 500; line-height: 1.4; }
 .project-summary { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
