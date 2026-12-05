@@ -22,8 +22,9 @@ links:
     url: https://github.com/
   - label: LinkedIn
     url: https://www.linkedin.com/
+  # Address split at the "@" and joined on click, so it never appears whole in the page or this repo.
   - label: Email
-    url: mailto:hello@example.com
+    email: [hello, jarkenau.com]
 
 collections:
   projects:

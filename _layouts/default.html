@@ -30,7 +30,13 @@
 {{ content }}
 <footer class="foot">
   <nav class="foot-links">
-    {%- for l in site.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
+    {%- for l in site.links -%}
+      {%- if l.email -%}
+        <a href="#" data-email="{{ l.email | join: ' ' }}" onclick="this.href = 'mailto:' + this.dataset.email.replace(' ', '@')">{{ l.label }}</a>
+      {%- else -%}
+        <a href="{{ l.url }}">{{ l.label }}</a>
+      {%- endif -%}
+    {%- endfor -%}
   </nav>
   <span class="muted">© {{ site.time | date: '%Y' }} · {{ site.author.location }}</span>
 </footer>
