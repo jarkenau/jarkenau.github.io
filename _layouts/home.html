@@ -58,10 +58,10 @@ layout: default
   var clock = document.querySelector('.clock');
   if (!clock) return;
   var out = clock.querySelector('time');
-  function tick() {
+  function tick() {  // runs at the start of each minute
     out.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: clock.dataset.tz, hour: '2-digit', minute: '2-digit' });
+    setTimeout(tick, 60000 - Date.now() % 60000);
   }
   tick();
-  setInterval(tick, 10000);
 })();
 </script>

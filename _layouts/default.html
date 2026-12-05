@@ -32,7 +32,9 @@
   <nav class="foot-links">
     {%- for l in site.links -%}
       {%- if l.email -%}
-        <a href="#" data-email="{{ l.email | join: ' ' }}" onclick="this.href = 'mailto:' + this.dataset.email.replace(' ', '@')">{{ l.label }}</a>
+        {%- capture set_href -%}this.href = 'mailto:' + this.dataset.email.replace(' ', '@'){%- endcapture -%}
+        {%- comment -%} Set on hover and focus too, so middle-click and "copy link" get the address. {%- endcomment -%}
+        <a href="#" data-email="{{ l.email | join: ' ' }}" onmouseover="{{ set_href }}" onfocus="{{ set_href }}" onclick="{{ set_href }}">{{ l.label }}</a>
       {%- else -%}
         <a href="{{ l.url }}">{{ l.label }}</a>
       {%- endif -%}
