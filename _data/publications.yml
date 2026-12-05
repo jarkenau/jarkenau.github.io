@@ -1,8 +1,8 @@
-- title: A low-cost sensor network for urban microclimate monitoring
-  venue: Example Workshop on Sensing Systems 2025
-  authors: J. Halden, A. Example
+- title: Streamlined Acquisition of Large Sensor Data for Autonomous Mobile Robots to Enable Efficient Creation and Analysis of Datasets
+  venue: ICRA 2024
+  authors: M. Niemeyer, J. Arkenau, S. Pütz, J. Hertzberg
   links:
-    - label: PDF
-      url: "#"
-    - label: arXiv
-      url: "#"
+    - label: IEEE
+      url: https://ieeexplore.ieee.org/document/10611096
+    - label: Code
+      url: https://github.com/DFKI-NI/seerep

@@ -4,8 +4,6 @@ A minimal Jekyll theme for an engineer's personal site: one paper-coloured
 column, pixel-font name, serif body, projects with small line-art thumbnails,
 a blog and a publications list.
 
-Everything about "Jo Halden" is demo content. Replace it with your own.
-
 ## Run locally
 
 ```sh

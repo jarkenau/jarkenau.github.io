@@ -1,27 +1,27 @@
-title: Jo Halden
-description: Embedded engineer in Oslo. Low-power sensors and the firmware that runs them.
-url: "" # e.g. https://username.github.io
+title: Julian Arkenau
+description: ML inference and compilers at uni, humanoid robots at work.
+url: "https://jarkenau.github.io"
 baseurl: ""
-timezone: Europe/Oslo
+timezone: Europe/Berlin
 
 author:
-  name: Jo Halden
-  location: Oslo
+  name: Julian Arkenau
+  location: Munich
   # Short lines under your name on the home page (shown in capitals).
   highlights:
-    - Embedded engineer
-    - Sensors / Firmware @ Example Labs
+    - Robotics M.Sc. @ TUM
+    - Working Student @ Accenture Next Generation Robotics
   # Live clock next to your name.
   clock:
-    label: OSL
-    tz: Europe/Oslo
+    label: MUC
+    tz: Europe/Berlin
 
 # Footer links, in order.
 links:
   - label: GitHub
-    url: https://github.com/
+    url: https://github.com/jarkenau
   - label: LinkedIn
-    url: https://www.linkedin.com/
+    url: https://www.linkedin.com/in/julian-arkenau
   # Address split at the "@" and joined on click, so it never appears whole in the page or this repo.
   - label: Email
     email: [hello, jarkenau.com]
